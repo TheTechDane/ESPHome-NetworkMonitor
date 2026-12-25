@@ -9,6 +9,9 @@ It is versioned and developed independently from the main ESPHome firmware in th
 - **Only increment the subversion** (`1.01` → `1.02` → `1.03`) unless the user explicitly instructs a major version change.
 - **Never bump automatically** on small edits — always ask the user before incrementing the subversion.
 
+## Mandatory Pre-Commit Privacy & Security Audit
+Before preparing any commit/push, verify no personal paths/usernames, sensitive metadata, or unoptimized/EXIF-tagged photos are included in staged/tracked files.
+
 ## CAD Tooling
 - **Preferred CAD tool:** **SolidCraft** (`solidcraft_execute` via `C:\Program Files\SolidCraft\solidcraft-cli.exe`).
   - Use **live desktop mode** (`127.0.0.1:27878`) when SolidCraft desktop is open, or **headless mode** otherwise.

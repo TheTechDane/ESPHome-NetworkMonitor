@@ -45,6 +45,10 @@
 
 ![Wiring Diagram](images/wiring-diagram.png)
 
+| Module Layout on Perfboard | Soldered 7-Wire Socket Board |
+| :---: | :---: |
+| ![Perfboard Layout](images/bredboard-setup-nowires.jpg) | ![Soldered Perfboard Wiring](images/pxl-20261225-133348596.jpg) |
+
 > **WARNING — 3.3V ONLY:** The USR-ES1 **does not have a 5V regulator**. Connect its `3.3V` / `VCC` pin **only** to the XIAO's **`3V3`** pin — **never to `5V`**, or the W5500 chip will be permanently damaged.
 
 | XIAO ESP32C6 Silkscreen | ESP32-C6 GPIO | USR-ES1 (W5500) Pin | Function |

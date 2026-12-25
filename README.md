@@ -2,7 +2,11 @@
 
 A tiny, low-bandwidth device that sits directly on your **Cable Company Router** to prove whether your ISP is delivering the uptime and quality you pay for — while reporting live to **Home Assistant** over your private **Mesh Wi-Fi**.
 
-![Breadboard Hardware Setup](docs/images/bredboard-setup-nowires.jpg)
+![Completed WAN Network Monitor in 3D-Printed Enclosure](docs/images/pxl-20261225-172741863.jpg)
+
+| Inside the Enclosure (Top View) | Enclosure & Lid Assembly |
+| :---: | :---: |
+| ![Inside the Enclosure](docs/images/pxl-20261225-172220684.jpg) | ![Enclosure and Lid](docs/images/pxl-20261225-172222361-mp.jpg) |
 
 ---
 
@@ -23,6 +27,18 @@ This monitor solves that by splitting the job across two completely separate con
 
 ---
 
+## Home Assistant Dashboard
+
+Built using **100% standard Home Assistant cards** (no HACS or custom cards needed — just paste [`homeassistant/dashboard.yaml`](homeassistant/dashboard.yaml)):
+
+- **ISP Health & SLA Summary:** Live status, internet & Ethernet link state, uptime percentage, outage count, and total downtime.
+- **24h Latency & Packet Loss Graphs:** Side-by-side comparison of your Cable Router vs. Cloudflare (`1.1.1.1`) and Google (`8.8.8.8`), plus jitter, DNS, and HTTP response times.
+- **7-Day Outage & Link Event Log:** Timestamped history of every disconnect or degradation to share with your ISP.
+
+![Home Assistant WAN & ISP Evidence Dashboard](docs/images/homeassistant-dashboard.png)
+
+---
+
 ## What You Need (No Extra Modules or Add-Ons)
 
 - **Hardware:** Seeed Studio **XIAO ESP32C6**, **USR-ES1 (W5500)** Ethernet module, 7 jumper wires, a USB-C power cable (5V 1A+ adapter), and a short Ethernet patch cable.
@@ -38,11 +54,15 @@ This monitor solves that by splitting the job across two completely separate con
 
 ---
 
-## Wiring Diagram
+## Wiring & Assembly
 
 > **WARNING — 3.3V ONLY:** Connect the USR-ES1 `3.3V` pin strictly to the XIAO **`3V3`** pin — **never `5V`**.
 
 ![Wiring Diagram](docs/images/wiring-diagram.png)
+
+| Module Layout on Perfboard | Soldered 7-Wire Socket Board |
+| :---: | :---: |
+| ![Perfboard Layout](docs/images/bredboard-setup-nowires.jpg) | ![Soldered Perfboard Wiring](docs/images/pxl-20261225-133348596.jpg) |
 
 | XIAO ESP32C6 | GPIO | USR-ES1 (W5500) | Function |
 | --- | --- | --- | --- |
@@ -81,5 +101,5 @@ Standard ESPHome does not allow enabling both its `wifi:` and `ethernet:` compon
 │   └── images/                     # Optimized repo images (originals/ is gitignored)
 ├── scripts/
 │   └── optimize-images.ps1         # Resizes & strips EXIF/GPS from phone photos in originals/
-└── VERSION.md                      # Version history (currently v1.03)
+└── VERSION.md                      # Version history (currently v1.04)
 ```

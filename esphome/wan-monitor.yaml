@@ -4,7 +4,7 @@ esphome:
   comment: "XIAO ESP32C6 + USR-ES1 (W5500) Dual-Network ISP Quality Monitor"
   project:
     name: "TheTechDane.ESPHome-NetworkMonitor"
-    version: "1.03"
+    version: "1.04"
   on_boot:
     priority: 800
     then:

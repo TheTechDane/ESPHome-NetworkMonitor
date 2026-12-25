@@ -2,6 +2,11 @@
 
 > **Versioning Policy:** Only the subversion (`1.01` → `1.02` → `1.03`) is incremented unless explicitly requested, and only after confirmation when a milestone or testable change is ready.
 
+## v1.04 (2026-12-25)
+- Added optimized build & finished 3D-printed enclosure photos to `README.md` and `docs/WIRING.md` (closed enclosure hero shot, internal assembly views, and soldered 7-wire perfboard layout).
+- Added Home Assistant dashboard screenshot (`docs/images/homeassistant-dashboard.png`) and dashboard overview section to `README.md`.
+- Added dedicated `enclosure/` subproject folder with independent `enclosure/AGENTS.md`, `enclosure/VERSION.md`, and `enclosure/README.md`.
+
 ## v1.03 (2026-12-25)
 - Hardened `esphome/wan-monitor.yaml` by removing the fallback Wi-Fi AP (`ap:`) and `captive_portal:` with an explanatory security comment so the WAN-side monitor never broadcasts an extra hotspot.
 - Replaced schematic SVG with a real-photo wiring diagram (`docs/images/wiring-diagram.png`) built from actual XIAO ESP32C6 and USR-ES1 (W5500 Lite) module photos.
