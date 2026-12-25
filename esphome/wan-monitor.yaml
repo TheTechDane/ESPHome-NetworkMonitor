@@ -1,0 +1,191 @@
+esphome:
+  name: wan-network-monitor
+  friendly_name: WAN Network Monitor
+  comment: "XIAO ESP32C6 + USR-ES1 (W5500) Dual-Network ISP Quality Monitor"
+  on_boot:
+    priority: 800
+    then:
+      # Configure Seeed Studio XIAO ESP32C6 onboard RF switch for the
+      # built-in ceramic antenna (no external U.FL antenna required).
+      # To switch to an external U.FL antenna later, change antenna_select to turn_on.
+      - wifi.disable:
+      - output.turn_off: rf_switch_enable   # GPIO3 LOW = enable RF switch
+      - delay: 50ms
+      - output.turn_off: antenna_select     # GPIO14 LOW = internal ceramic antenna
+      - wifi.enable:
+
+esp32:
+  board: seeed_xiao_esp32c6
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+# Pull the custom W5500 WAN monitor component directly from your GitHub repo.
+# Home Assistant's ESPHome Device Builder will fetch this automatically.
+external_components:
+  - source: github://TheTechDane/ESPHome-NetworkMonitor@main
+    components: [w5500_wan_monitor]
+    refresh: 0s
+
+# Enable logging over USB-C and Home Assistant
+logger:
+  level: INFO
+
+# Native Home Assistant API (runs exclusively over your LAN/Mesh Wi-Fi)
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+# Over-The-Air updates over your LAN/Mesh Wi-Fi
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+# Connect to your private LAN / Mesh Wi-Fi
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "WAN-Monitor-Fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+# XIAO ESP32C6 hardware SPI bus wired to USR-ES1 (W5500)
+spi:
+  clk_pin: GPIO19    # XIAO D8  -> USR-ES1 SCLK
+  miso_pin: GPIO20   # XIAO D9  -> USR-ES1 MISO
+  mosi_pin: GPIO18   # XIAO D10 -> USR-ES1 MOSI
+
+# Custom W5500 WAN-side monitor (completely isolated from Wi-Fi / LAN stack)
+w5500_wan_monitor:
+  id: wan_mon
+  cs_pin: GPIO21     # XIAO D3  -> USR-ES1 SCS
+  reset_pin: GPIO2   # XIAO D2  -> USR-ES1 RST (optional but recommended)
+  update_interval: 30s
+  ping_timeout: 2000ms
+  rolling_window: 20 # Rolling packet loss % over the last 20 probes (~10 min at 30s)
+  primary_target: "1.1.1.1"
+  secondary_target: "8.8.8.8"
+  dns_query_host: "cloudflare.com"
+  http_check_host: "connectivitycheck.gstatic.com"
+  http_check_path: "/generate_204"
+  http_check_port: 80
+  # Optional: uncomment below ONLY if you want a Static IP instead of DHCP
+  # static_ip: "192.168.0.250"
+  # static_gateway: "192.168.0.1"
+  # static_subnet: "255.255.255.0"
+  # static_dns: "1.1.1.1"
+
+# XIAO ESP32C6 RF switch pins + onboard yellow status LED (GPIO15, active-low)
+output:
+  - platform: gpio
+    id: rf_switch_enable
+    pin: GPIO3
+  - platform: gpio
+    id: antenna_select
+    pin: GPIO14
+  - platform: gpio
+    id: status_led
+    pin:
+      number: GPIO15
+      inverted: true
+
+# Onboard LED status indicator:
+#   Solid ON   = WAN Healthy
+#   Slow blink = Degraded (packet loss, high latency, DNS/HTTP issue)
+#   Fast blink = WAN Outage or Ethernet Link Down
+interval:
+  - interval: 250ms
+    then:
+      - lambda: |-
+          static uint8_t tick = 0;
+          tick++;
+          if (!id(wan_mon).is_link_up() || !id(wan_mon).is_wan_online()) {
+            // Fast blink (2 Hz)
+            if (tick % 2 == 0) id(status_led).turn_on();
+            else id(status_led).turn_off();
+          } else if (id(wan_mon).is_degraded()) {
+            // Slow blink (0.5 Hz)
+            if ((tick / 4) % 2 == 0) id(status_led).turn_on();
+            else id(status_led).turn_off();
+          } else {
+            // Solid ON = Healthy
+            id(status_led).turn_on();
+          }
+
+# ============================================================================
+# Home Assistant Sensors
+# ============================================================================
+
+binary_sensor:
+  - platform: w5500_wan_monitor
+    w5500_wan_monitor_id: wan_mon
+    ethernet_link:
+      name: "WAN Ethernet Link"
+    wan_online:
+      name: "WAN Internet Online"
+    dns_ok:
+      name: "WAN DNS OK"
+    http_ok:
+      name: "WAN HTTP OK"
+
+sensor:
+  - platform: w5500_wan_monitor
+    w5500_wan_monitor_id: wan_mon
+    gateway_ping:
+      name: "Cable Router Ping"
+    gateway_packet_loss:
+      name: "Cable Router Packet Loss"
+    primary_ping:
+      name: "ISP Ping (1.1.1.1)"
+    primary_jitter:
+      name: "ISP Jitter (1.1.1.1)"
+    primary_packet_loss:
+      name: "ISP Packet Loss (1.1.1.1)"
+    secondary_ping:
+      name: "ISP Ping (8.8.8.8)"
+    secondary_packet_loss:
+      name: "ISP Packet Loss (8.8.8.8)"
+    dns_latency:
+      name: "WAN DNS Latency"
+    http_latency:
+      name: "WAN HTTP Latency"
+    outage_count:
+      name: "WAN Outage Count"
+    last_outage_duration:
+      name: "WAN Last Outage Duration"
+    total_downtime:
+      name: "WAN Total Downtime"
+    uptime_percent:
+      name: "WAN Uptime Percentage"
+
+  - platform: wifi_signal
+    name: "LAN Wi-Fi Signal"
+    update_interval: 60s
+
+  - platform: uptime
+    name: "Monitor Device Uptime"
+    update_interval: 60s
+
+text_sensor:
+  - platform: w5500_wan_monitor
+    w5500_wan_monitor_id: wan_mon
+    link_info:
+      name: "WAN Link Speed"
+    wan_ip:
+      name: "WAN Side IP"
+    gateway_ip:
+      name: "Cable Router IP"
+    dns_server:
+      name: "WAN DNS Server"
+    status_summary:
+      name: "WAN Status Summary"
+
+  - platform: wifi_info
+    ip_address:
+      name: "LAN Wi-Fi IP"
+
+button:
+  - platform: restart
+    name: "Restart WAN Monitor"

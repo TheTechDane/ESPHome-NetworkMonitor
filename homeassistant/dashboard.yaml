@@ -1,0 +1,102 @@
+# Home Assistant Dashboard — WAN / ISP Quality Monitor
+# Uses 100% built-in Home Assistant cards (no HACS or custom cards required).
+#
+# How to import:
+#   1. Settings -> Dashboards -> + Add Dashboard (e.g. "ISP Quality")
+#   2. Open dashboard -> Edit (pencil) -> Menu (3 dots) -> Raw configuration editor
+#   3. Paste this file and click Save.
+
+title: ISP Quality Monitor
+views:
+  - title: WAN & ISP Evidence
+    path: wan-monitor
+    icon: mdi:wan
+    cards:
+      # 1. At-a-glance ISP Health & SLA Summary
+      - type: entities
+        title: ISP Health & SLA Summary
+        show_header_toggle: false
+        entities:
+          - entity: sensor.wan_network_monitor_wan_status_summary
+            name: Current Status
+          - entity: binary_sensor.wan_network_monitor_wan_internet_online
+            name: Internet Online
+          - entity: binary_sensor.wan_network_monitor_wan_ethernet_link
+            name: Cable Router Ethernet Link
+          - entity: sensor.wan_network_monitor_wan_uptime_percentage
+            name: Uptime (Since Boot)
+          - entity: sensor.wan_network_monitor_wan_outage_count
+            name: Outage Count
+          - entity: sensor.wan_network_monitor_wan_last_outage_duration
+            name: Last Outage Duration
+          - entity: sensor.wan_network_monitor_wan_total_downtime
+            name: Total Downtime
+
+      # 2. Live Latency Comparison (Cable Router vs. Cloudflare vs. Google)
+      - type: history-graph
+        title: Latency — Cable Router vs. ISP (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.wan_network_monitor_cable_router_ping
+            name: Cable Router (GW)
+          - entity: sensor.wan_network_monitor_isp_ping_1_1_1_1
+            name: Cloudflare (1.1.1.1)
+          - entity: sensor.wan_network_monitor_isp_ping_8_8_8_8
+            name: Google (8.8.8.8)
+
+      # 3. Packet Loss % (Strongest proof of cable line / DOCSIS issues)
+      - type: history-graph
+        title: Rolling Packet Loss % (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.wan_network_monitor_cable_router_packet_loss
+            name: Cable Router Loss
+          - entity: sensor.wan_network_monitor_isp_packet_loss_1_1_1_1
+            name: 1.1.1.1 Loss
+          - entity: sensor.wan_network_monitor_isp_packet_loss_8_8_8_8
+            name: 8.8.8.8 Loss
+
+      # 4. Jitter, DNS & HTTP Latency
+      - type: history-graph
+        title: Jitter, DNS & HTTP Response Time (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.wan_network_monitor_isp_jitter_1_1_1_1
+            name: Jitter (1.1.1.1)
+          - entity: sensor.wan_network_monitor_wan_dns_latency
+            name: DNS Lookup
+          - entity: sensor.wan_network_monitor_wan_http_latency
+            name: HTTP 204 Check
+
+      # 5. Timestamped Outage & Connectivity Evidence Log
+      - type: logbook
+        title: Outage & Link Event Log (7 Days)
+        hours_to_show: 168
+        entities:
+          - binary_sensor.wan_network_monitor_wan_internet_online
+          - binary_sensor.wan_network_monitor_wan_ethernet_link
+          - binary_sensor.wan_network_monitor_wan_dns_ok
+          - binary_sensor.wan_network_monitor_wan_http_ok
+          - sensor.wan_network_monitor_wan_status_summary
+
+      # 6. Network & Hardware Diagnostics
+      - type: entities
+        title: Network & Device Diagnostics
+        show_header_toggle: false
+        entities:
+          - entity: sensor.wan_network_monitor_wan_link_speed
+            name: Ethernet Link Speed
+          - entity: sensor.wan_network_monitor_wan_side_ip
+            name: WAN-Side IP (Cable Router)
+          - entity: sensor.wan_network_monitor_cable_router_ip
+            name: Cable Router Gateway IP
+          - entity: sensor.wan_network_monitor_wan_dns_server
+            name: WAN DNS Server
+          - entity: sensor.wan_network_monitor_lan_wi_fi_ip
+            name: LAN Wi-Fi IP (Mesh)
+          - entity: sensor.wan_network_monitor_lan_wi_fi_signal
+            name: LAN Wi-Fi Signal
+          - entity: sensor.wan_network_monitor_monitor_device_uptime
+            name: Monitor Uptime
+          - entity: button.wan_network_monitor_restart_wan_monitor
+            name: Restart Monitor
