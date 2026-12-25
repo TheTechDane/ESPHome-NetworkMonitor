@@ -74,6 +74,7 @@ Standard ESPHome does not allow enabling both its `wifi:` and `ethernet:` compon
 │   └── secrets.yaml.example        # Wi-Fi / API / OTA secrets template
 ├── homeassistant/
 │   └── dashboard.yaml              # Built-in Home Assistant Lovelace dashboard (no HACS)
+├── enclosure/                      # 3D-printed case subproject (separate AGENTS.md & VERSION.md)
 ├── docs/
 │   ├── WIRING.md                   # Pinout table, topology, power & 3D-printed case notes
 │   ├── SETUP.md                    # ESPHome flashing, log verification & ISP proof guide
