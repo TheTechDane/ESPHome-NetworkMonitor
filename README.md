@@ -30,9 +30,10 @@ At the default **30-second interval**, total WAN traffic is roughly **10–15 MB
 │   └── secrets.yaml.example        # Wi-Fi / API / OTA secrets template
 ├── homeassistant/
 │   └── dashboard.yaml              # Built-in Home Assistant Lovelace dashboard (no HACS)
-└── docs/
-    ├── WIRING.md                   # Pinout table, ASCII diagram, 3D-case & power notes
-    └── SETUP.md                    # GitHub, ESPHome flashing, troubleshooting & ISP proof guide
+├── docs/
+│   ├── WIRING.md                   # Pinout table, ASCII diagram, 3D-case & power notes
+│   └── SETUP.md                    # GitHub, ESPHome flashing, troubleshooting & ISP proof guide
+└── VERSION.md                      # Version history (starts at v1.01)
 ```
 
 ---
