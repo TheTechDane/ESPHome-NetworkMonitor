@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>XIAO ESP32C6 + USR-ES1 Wiring Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1120px;
+    height: 680px;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  }
+  .canvas {
+    position: relative;
+    width: 1120px;
+    height: 680px;
+    background: #f8fafc;
+  }
+  .header {
+    position: absolute;
+    left: 28px;
+    top: 18px;
+    right: 28px;
+  }
+  .title {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 3px;
+  }
+  .warn {
+    position: absolute;
+    left: 28px;
+    top: 72px;
+    width: 1064px;
+    height: 34px;
+    background: #fef2f2;
+    border: 1.5px solid #dc2626;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #991b1b;
+  }
+
+  .board-card {
+    position: absolute;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  .card-title {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .card-sub {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  /* Left: XIAO ESP32C6 cropped cleanly to FRONT PCB only */
+  .xiao-card {
+    left: 70px;
+    top: 126px;
+    width: 320px;
+    height: 390px;
+  }
+  .xiao-crop {
+    position: absolute;
+    left: 60px;
+    top: 56px;
+    width: 200px;
+    height: 270px;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .xiao-crop img {
+    position: absolute;
+    width: 820px;
+    height: auto;
+    left: -305px;
+    top: -28px;
+  }
+
+  /* Right: USR-ES1 photo */
+  .usr-card {
+    left: 640px;
+    top: 126px;
+    width: 400px;
+    height: 390px;
+  }
+  .usr-wrap {
+    position: absolute;
+    left: 25px;
+    top: 52px;
+    width: 350px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .usr-wrap img {
+    width: 340px;
+    height: auto;
+  }
+
+  svg.wires {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1120px;
+    height: 680px;
+    pointer-events: none;
+  }
+  .wire-bg {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.92;
+  }
+  .wire {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pin-tag {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #ffffff;
+  }
+
+  .legend {
+    position: absolute;
+    left: 28px;
+    top: 616px;
+    width: 1064px;
+    height: 46px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <div class="title">Wiring Diagram: Seeed Studio XIAO ESP32C6  ↔  USR-ES1 (W5500)</div>
+    <div class="subtitle">Real module pinout (Front / Top View)  •  7 wires total  •  Keep SPI wires short (&lt; 15 cm)</div>
+  </div>
+
+  <div class="warn">
+    ⚠ 3.3V ONLY: Connect USR-ES1 3V3 strictly to XIAO 3V3 — NEVER connect to 5V or the W5500 will be damaged!
+  </div>
+
+  <!-- XIAO ESP32C6 Card -->
+  <div class="board-card xiao-card">
+    <div class="card-title">Seeed Studio XIAO ESP32C6</div>
+    <div class="card-sub">Front View (USB-C at top • Wi-Fi → Mesh LAN)</div>
+    <div class="xiao-crop">
+      <img src="../docs/images/xiao esp32c6 pinout.webp" alt="XIAO ESP32C6">
+    </div>
+  </div>
+
+  <!-- USR-ES1 Card -->
+  <div class="board-card usr-card">
+    <div class="card-title">USR-ES1 (W5500 Lite)</div>
+    <div class="card-sub">Top View (RJ-45 → Cable Company Router)</div>
+    <div class="usr-wrap">
+      <img src="../docs/images/USR-ES1-W5500-Ethernet-Module3.jpeg" alt="USR-ES1 W5500">
+    </div>
+  </div>
+
+  <!-- Exact Pin Labels & Color-Coded Wires -->
+  <!-- XIAO pad centers: Row1=240, Row2=268, Row3=296, Row4=325, Row5=353, Row6=381, Row7=409 -->
+  <svg class="wires" viewBox="0 0 1120 680">
+    <!-- XIAO Left Pin Labels (D2=Row3=296, D3=Row4=325) -->
+    <rect x="80" y="286" width="46" height="20" rx="4" fill="#d97706"/>
+    <text class="pin-tag" x="103" y="300" text-anchor="middle">D2</text>
+
+    <rect x="80" y="315" width="46" height="20" rx="4" fill="#7c3aed"/>
+    <text class="pin-tag" x="103" y="329" text-anchor="middle">D3</text>
+
+    <!-- XIAO Right Pin Labels (5V=240, GND=268, 3V3=296, D10=325, D9=353, D8=381) -->
+    <rect x="334" y="230" width="48" height="20" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+    <text x="358" y="244" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">5V ✗</text>
+
+    <rect x="334" y="258" width="48" height="20" rx="4" fill="#111827"/>
+    <text class="pin-tag" x="358" y="272" text-anchor="middle">GND</text>
+
+    <rect x="334" y="286" width="48" height="20" rx="4" fill="#dc2626"/>
+    <text class="pin-tag" x="358" y="300" text-anchor="middle">3V3</text>
+
+    <rect x="334" y="315" width="48" height="20" rx="4" fill="#16a34a"/>
+    <text class="pin-tag" x="358" y="329" text-anchor="middle">D10</text>
+
+    <rect x="334" y="343" width="48" height="20" rx="4" fill="#2563eb"/>
+    <text class="pin-tag" x="358" y="357" text-anchor="middle">D9</text>
+
+    <rect x="334" y="371" width="48" height="20" rx="4" fill="#ea580c"/>
+    <text class="pin-tag" x="358" y="385" text-anchor="middle">D8</text>
+
+    <!-- ========== WIRES (white halo + colored wire) ========== -->
+
+    <!-- 1. GND (Black): XIAO GND (382, 268) -> USR-ES1 Left GND #2 (702, 319) -->
+    <path class="wire-bg" d="M 382 268 L 500 268 L 500 319 L 702 319"/>
+    <path class="wire" stroke="#111827" d="M 382 268 L 500 268 L 500 319 L 702 319"/>
+    <circle cx="702" cy="319" r="5" fill="#111827"/>
+
+    <!-- 2. 3.3V (Red): XIAO 3V3 (382, 296) -> over top -> USR-ES1 Right 3V3 (996, 319) -->
+    <path class="wire-bg" d="M 382 296 L 474 296 L 474 116 L 1066 116 L 1066 319 L 996 319"/>
+    <path class="wire" stroke="#dc2626" d="M 382 296 L 474 296 L 474 116 L 1066 116 L 1066 319 L 996 319"/>
+    <circle cx="996" cy="319" r="5" fill="#dc2626"/>
+
+    <!-- 3. MOSI (Green): XIAO D10 (382, 325) -> USR-ES1 Left MOSI (694, 342) -->
+    <path class="wire-bg" d="M 382 325 L 525 325 L 525 342 L 694 342"/>
+    <path class="wire" stroke="#16a34a" d="M 382 325 L 525 325 L 525 342 L 694 342"/>
+    <circle cx="694" cy="342" r="5" fill="#16a34a"/>
+
+    <!-- 4. SCLK (Orange): XIAO D8 (382, 381) -> USR-ES1 Left SCLK (694, 365) -->
+    <path class="wire-bg" d="M 382 381 L 555 381 L 555 365 L 694 365"/>
+    <path class="wire" stroke="#ea580c" d="M 382 381 L 555 381 L 555 365 L 694 365"/>
+    <circle cx="694" cy="365" r="5" fill="#ea580c"/>
+
+    <!-- 5. CS / SCS (Purple): XIAO D3 (80, 325) -> under XIAO -> USR-ES1 Left CS (712, 387) -->
+    <path class="wire-bg" d="M 80 325 L 48 325 L 48 544 L 580 544 L 580 387 L 712 387"/>
+    <path class="wire" stroke="#7c3aed" d="M 80 325 L 48 325 L 48 544 L 580 544 L 580 387 L 712 387"/>
+    <circle cx="712" cy="387" r="5" fill="#7c3aed"/>
+
+    <!-- 6. MISO (Blue): XIAO D9 (382, 353) -> under USR-ES1 -> USR-ES1 Right MISO (1006, 409) -->
+    <path class="wire-bg" d="M 382 353 L 505 353 L 505 568 L 1066 568 L 1066 409 L 1006 409"/>
+    <path class="wire" stroke="#2563eb" d="M 382 353 L 505 353 L 505 568 L 1066 568 L 1066 409 L 1006 409"/>
+    <circle cx="1006" cy="409" r="5" fill="#2563eb"/>
+
+    <!-- 7. RST (Amber): XIAO D2 (80, 296) -> under both boards -> USR-ES1 Right RST (996, 387) -->
+    <path class="wire-bg" d="M 80 296 L 32 296 L 32 590 L 1086 590 L 1086 387 L 996 387"/>
+    <path class="wire" stroke="#d97706" d="M 80 296 L 32 296 L 32 590 L 1086 590 L 1086 387 L 996 387"/>
+    <circle cx="996" cy="387" r="5" fill="#d97706"/>
+  </svg>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="leg-item"><span class="swatch" style="background:#dc2626"></span>3V3 → 3V3</div>
+    <div class="leg-item"><span class="swatch" style="background:#111827"></span>GND → GND</div>
+    <div class="leg-item"><span class="swatch" style="background:#16a34a"></span>D10 (GPIO18) → MOSI</div>
+    <div class="leg-item"><span class="swatch" style="background:#2563eb"></span>D9 (GPIO20) → MISO</div>
+    <div class="leg-item"><span class="swatch" style="background:#ea580c"></span>D8 (GPIO19) → SCLK</div>
+    <div class="leg-item"><span class="swatch" style="background:#7c3aed"></span>D3 (GPIO21) → CS</div>
+    <div class="leg-item"><span class="swatch" style="background:#d97706"></span>D2 (GPIO2) → RST</div>
+  </div>
+</div>
+</body>
+</html>

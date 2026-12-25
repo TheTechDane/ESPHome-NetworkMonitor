@@ -4,7 +4,7 @@ esphome:
   comment: "XIAO ESP32C6 + USR-ES1 (W5500) Dual-Network ISP Quality Monitor"
   project:
     name: "TheTechDane.ESPHome-NetworkMonitor"
-    version: "1.01"
+    version: "1.03"
   on_boot:
     priority: 800
     then:
@@ -48,15 +48,13 @@ ota:
   - platform: esphome
     password: !secret ota_password
 
-# Connect to your private LAN / Mesh Wi-Fi
+# Connect to your private LAN / Mesh Wi-Fi.
+# Security note: Fallback AP (`ap:`) and `captive_portal:` are intentionally
+# omitted so this WAN-connected monitor never broadcasts an extra Wi-Fi hotspot.
+# If your Wi-Fi credentials ever change, re-flash over USB-C.
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  ap:
-    ssid: "WAN-Monitor-Fallback"
-    password: "WanMonitorAP"
-
-captive_portal:
 
 # XIAO ESP32C6 hardware SPI bus wired to USR-ES1 (W5500)
 spi:

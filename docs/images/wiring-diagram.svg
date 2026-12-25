@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .board-xiao { fill: #1e293b; stroke: #0f172a; stroke-width: 2; }
+      .board-w5500 { fill: #1d4ed8; stroke: #1e3a8a; stroke-width: 2; }
+      .metal { fill: #cbd5e1; stroke: #64748b; stroke-width: 1.5; }
+      .antenna { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .chip { fill: #0f172a; stroke: #475569; stroke-width: 1.5; }
+      .pin-pad { fill: #fbbf24; stroke: #92400e; stroke-width: 1; }
+      .pin-pad-unused { fill: #94a3b8; stroke: #475569; stroke-width: 1; }
+      .pin-label { font-size: 12px; font-weight: 600; fill: #f8fafc; }
+      .pin-sub { font-size: 10px; fill: #cbd5e1; }
+      .pin-label-dark { font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .board-title { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .board-sub { font-size: 11px; fill: #cbd5e1; }
+      .wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+      .warn-box { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; }
+      .warn-text { font-size: 12px; font-weight: 700; fill: #991b1b; }
+      .legend-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .legend-text { font-size: 12px; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="920" height="560" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="30" y="38">Wiring Diagram: Seeed Studio XIAO ESP32C6  ↔  USR-ES1 (W5500)</text>
+  <text class="subtitle" x="30" y="58">Top view (USB-C at top)  •  7 wires total  •  Keep SPI wires short (&lt; 15 cm)</text>
+
+  <!-- Warning banner -->
+  <rect class="warn-box" x="30" y="74" width="860" height="32" rx="6"/>
+  <text class="warn-text" x="46" y="95">⚠ 3.3V ONLY: Connect USR-ES1 3.3V strictly to XIAO 3V3 — NEVER connect to 5V or the W5500 will be damaged!</text>
+
+  <!-- ==================== XIAO ESP32C6 (Left) ==================== -->
+  <g id="xiao-board">
+    <!-- PCB -->
+    <rect class="board-xiao" x="95" y="145" width="210" height="310" rx="12"/>
+    <!-- USB-C connector -->
+    <rect class="metal" x="155" y="130" width="90" height="34" rx="5"/>
+    <text x="200" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">USB-C (5V)</text>
+    <!-- ESP32-C6 chip / label -->
+    <rect class="chip" x="152" y="245" width="96" height="80" rx="6"/>
+    <text class="board-title" x="200" y="276" text-anchor="middle">XIAO</text>
+    <text class="board-title" x="200" y="294" text-anchor="middle">ESP32C6</text>
+    <text class="board-sub" x="200" y="312" text-anchor="middle">Wi-Fi → LAN</text>
+    <!-- Yellow onboard LED indicator -->
+    <circle cx="172" cy="182" r="5" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+    <text x="183" y="186" font-size="10" fill="#fde047">LED (GPIO15)</text>
+    <!-- Ceramic Wi-Fi antenna at bottom -->
+    <rect class="antenna" x="160" y="422" width="80" height="24" rx="4"/>
+    <text x="200" y="438" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Wi-Fi Antenna</text>
+
+    <!-- Left header pins (top to bottom): D0..D6 -->
+    <!-- D0 -->
+    <circle class="pin-pad-unused" cx="109" cy="200" r="6"/>
+    <text class="pin-label" x="122" y="204">D0</text>
+    <text class="pin-sub" x="45" y="204">GPIO0</text>
+    <!-- D1 -->
+    <circle class="pin-pad-unused" cx="109" cy="235" r="6"/>
+    <text class="pin-label" x="122" y="239">D1</text>
+    <text class="pin-sub" x="45" y="239">GPIO1</text>
+    <!-- D2 (RST) -->
+    <circle class="pin-pad" cx="109" cy="270" r="6"/>
+    <text class="pin-label" x="122" y="274">D2</text>
+    <text class="pin-label-dark" x="34" y="274">GPIO2</text>
+    <!-- D3 (SCS) -->
+    <circle class="pin-pad" cx="109" cy="305" r="6"/>
+    <text class="pin-label" x="122" y="309">D3</text>
+    <text class="pin-label-dark" x="28" y="309">GPIO21</text>
+    <!-- D4 -->
+    <circle class="pin-pad-unused" cx="109" cy="340" r="6"/>
+    <text class="pin-label" x="122" y="344">D4</text>
+    <text class="pin-sub" x="38" y="344">GPIO22</text>
+    <!-- D5 -->
+    <circle class="pin-pad-unused" cx="109" cy="375" r="6"/>
+    <text class="pin-label" x="122" y="379">D5</text>
+    <text class="pin-sub" x="38" y="379">GPIO23</text>
+    <!-- D6 -->
+    <circle class="pin-pad-unused" cx="109" cy="410" r="6"/>
+    <text class="pin-label" x="122" y="414">D6</text>
+    <text class="pin-sub" x="38" y="414">GPIO16</text>
+
+    <!-- Right header pins (top to bottom): 5V, GND, 3V3, D10, D9, D8, D7 -->
+    <!-- 5V (unused) -->
+    <circle class="pin-pad-unused" cx="291" cy="200" r="6"/>
+    <text class="pin-label" x="278" y="204" text-anchor="end">5V</text>
+    <text x="310" y="204" font-size="10" font-weight="700" fill="#dc2626">✗ DO NOT USE</text>
+    <!-- GND -->
+    <circle class="pin-pad" cx="291" cy="235" r="6"/>
+    <text class="pin-label" x="278" y="239" text-anchor="end">GND</text>
+    <!-- 3V3 -->
+    <circle class="pin-pad" cx="291" cy="270" r="6"/>
+    <text class="pin-label" x="278" y="274" text-anchor="end">3V3</text>
+    <!-- D10 (MOSI) -->
+    <circle class="pin-pad" cx="291" cy="305" r="6"/>
+    <text class="pin-label" x="278" y="309" text-anchor="end">D10</text>
+    <text class="pin-sub" x="278" y="320" text-anchor="end">GPIO18</text>
+    <!-- D9 (MISO) -->
+    <circle class="pin-pad" cx="291" cy="340" r="6"/>
+    <text class="pin-label" x="278" y="344" text-anchor="end">D9</text>
+    <text class="pin-sub" x="278" y="355" text-anchor="end">GPIO20</text>
+    <!-- D8 (SCLK) -->
+    <circle class="pin-pad" cx="291" cy="375" r="6"/>
+    <text class="pin-label" x="278" y="379" text-anchor="end">D8</text>
+    <text class="pin-sub" x="278" y="390" text-anchor="end">GPIO19</text>
+    <!-- D7 (unused) -->
+    <circle class="pin-pad-unused" cx="291" cy="410" r="6"/>
+    <text class="pin-label" x="278" y="414" text-anchor="end">D7</text>
+    <text class="pin-sub" x="278" y="425" text-anchor="end">GPIO17</text>
+  </g>
+
+  <!-- ==================== USR-ES1 W5500 (Right) ==================== -->
+  <g id="w5500-board">
+    <!-- PCB -->
+    <rect class="board-w5500" x="620" y="145" width="230" height="310" rx="12"/>
+    <!-- RJ-45 Jack -->
+    <rect class="metal" x="720" y="185" width="142" height="115" rx="6"/>
+    <rect x="742" y="205" width="98" height="75" rx="4" fill="#475569"/>
+    <text x="791" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#f8fafc">RJ-45</text>
+    <text x="791" y="258" text-anchor="middle" font-size="10" fill="#e2e8f0">To Cable Router</text>
+    <!-- W5500 chip -->
+    <rect class="chip" x="735" y="325" width="90" height="80" rx="6"/>
+    <text class="board-title" x="780" y="358" text-anchor="middle">USR-ES1</text>
+    <text class="board-sub" x="780" y="376" text-anchor="middle">W5500 SPI</text>
+    <text class="board-sub" x="780" y="392" text-anchor="middle">Ethernet</text>
+
+    <!-- Header Pins on Left Edge of USR-ES1 -->
+    <!-- GND -->
+    <circle class="pin-pad" cx="634" cy="200" r="6"/>
+    <text class="pin-label" x="648" y="204">GND</text>
+    <!-- 3.3V -->
+    <circle class="pin-pad" cx="634" cy="235" r="6"/>
+    <text class="pin-label" x="648" y="239">3.3V</text>
+    <!-- MOSI -->
+    <circle class="pin-pad" cx="634" cy="270" r="6"/>
+    <text class="pin-label" x="648" y="274">MOSI</text>
+    <!-- MISO -->
+    <circle class="pin-pad" cx="634" cy="305" r="6"/>
+    <text class="pin-label" x="648" y="309">MISO</text>
+    <!-- SCLK -->
+    <circle class="pin-pad" cx="634" cy="340" r="6"/>
+    <text class="pin-label" x="648" y="344">SCLK</text>
+    <!-- SCS -->
+    <circle class="pin-pad" cx="634" cy="375" r="6"/>
+    <text class="pin-label" x="648" y="379">SCS (CS)</text>
+    <!-- RST -->
+    <circle class="pin-pad" cx="634" cy="410" r="6"/>
+    <text class="pin-label" x="648" y="414">RST</text>
+    <!-- INT (unused) -->
+    <circle class="pin-pad-unused" cx="634" cy="440" r="5"/>
+    <text class="pin-sub" x="648" y="444">INT (unused)</text>
+  </g>
+
+  <!-- ==================== Color-Coded Wires ==================== -->
+  <!-- 1. GND (Black): XIAO GND (297,235) -> W5500 GND (628,200) -->
+  <path class="wire" stroke="#111827" d="M 297 235 L 430 235 L 430 200 L 628 200"/>
+
+  <!-- 2. 3.3V (Red): XIAO 3V3 (297,270) -> W5500 3.3V (628,235) -->
+  <path class="wire" stroke="#dc2626" d="M 297 270 L 455 270 L 455 235 L 628 235"/>
+
+  <!-- 3. MOSI (Green): XIAO D10 (297,305) -> W5500 MOSI (628,270) -->
+  <path class="wire" stroke="#16a34a" d="M 297 305 L 480 305 L 480 270 L 628 270"/>
+
+  <!-- 4. MISO (Blue): XIAO D9 (297,340) -> W5500 MISO (628,305) -->
+  <path class="wire" stroke="#2563eb" d="M 297 340 L 505 340 L 505 305 L 628 305"/>
+
+  <!-- 5. SCLK (Orange): XIAO D8 (297,375) -> W5500 SCLK (628,340) -->
+  <path class="wire" stroke="#ea580c" d="M 297 375 L 530 375 L 530 340 L 628 340"/>
+
+  <!-- 6. SCS (Purple): XIAO D3 (103,305) -> route cleanly under board -> W5500 SCS (628,375) -->
+  <path class="wire" stroke="#7c3aed" d="M 103 305 L 74 305 L 74 475 L 555 475 L 555 375 L 628 375"/>
+
+  <!-- 7. RST (Amber/Gold): XIAO D2 (103,270) -> route cleanly under board -> W5500 RST (628,410) -->
+  <path class="wire" stroke="#d97706" d="M 103 270 L 60 270 L 60 492 L 580 492 L 580 410 L 628 410"/>
+
+  <!-- ==================== Bottom Legend ==================== -->
+  <rect class="legend-box" x="30" y="510" width="860" height="36" rx="6"/>
+  <circle cx="52" cy="528" r="5" fill="#dc2626"/><text class="legend-text" x="62" y="532">3V3 → 3.3V</text>
+  <circle cx="152" cy="528" r="5" fill="#111827"/><text class="legend-text" x="162" y="532">GND → GND</text>
+  <circle cx="255" cy="528" r="5" fill="#16a34a"/><text class="legend-text" x="265" y="532">D10 → MOSI</text>
+  <circle cx="368" cy="528" r="5" fill="#2563eb"/><text class="legend-text" x="378" y="532">D9 → MISO</text>
+  <circle cx="475" cy="528" r="5" fill="#ea580c"/><text class="legend-text" x="485" y="532">D8 → SCLK</text>
+  <circle cx="585" cy="528" r="5" fill="#7c3aed"/><text class="legend-text" x="595" y="532">D3 → SCS</text>
+  <circle cx="690" cy="528" r="5" fill="#d97706"/><text class="legend-text" x="700" y="532">D2 → RST</text>
+</svg>

@@ -43,6 +43,8 @@
 
 ## Pin-to-Pin Wiring Table
 
+![Wiring Diagram](images/wiring-diagram.png)
+
 > **WARNING — 3.3V ONLY:** The USR-ES1 **does not have a 5V regulator**. Connect its `3.3V` / `VCC` pin **only** to the XIAO's **`3V3`** pin — **never to `5V`**, or the W5500 chip will be permanently damaged.
 
 | XIAO ESP32C6 Silkscreen | ESP32-C6 GPIO | USR-ES1 (W5500) Pin | Function |
