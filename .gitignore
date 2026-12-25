@@ -6,6 +6,9 @@ secrets.yaml
 *.bin
 *.elf
 
+# Full-size original phone photos (optimized copies live in docs/images/)
+docs/images/originals/
+
 # Python
 __pycache__/
 *.py[cod]

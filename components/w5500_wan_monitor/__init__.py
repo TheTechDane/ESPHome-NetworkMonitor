@@ -108,7 +108,6 @@ async def to_code(config):
         reset_pin = await cg.gpio_pin_expression(config[CONF_RESET_PIN])
         cg.add(var.set_reset_pin(reset_pin))
 
-    cg.add(var.set_update_interval_ms(config[CONF_UPDATE_INTERVAL]))
     cg.add(var.set_ping_timeout_ms(config[CONF_PING_TIMEOUT]))
     cg.add(var.set_rolling_window(config[CONF_ROLLING_WINDOW]))
 

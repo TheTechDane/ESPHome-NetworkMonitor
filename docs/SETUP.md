@@ -30,9 +30,8 @@ git push -u origin main
    ```yaml
    wifi_ssid: "YOUR_MESH_WIFI_SSID"
    wifi_password: "YOUR_MESH_WIFI_PASSWORD"
-   api_encryption_key: "YOUR_32_BYTE_BASE64_KEY"
+   api_key: "YOUR_32_BYTE_BASE64_KEY"
    ota_password: "YOUR_OTA_PASSWORD"
-   ap_password: "YOUR_FALLBACK_AP_PASSWORD"
    ```
 
 ---

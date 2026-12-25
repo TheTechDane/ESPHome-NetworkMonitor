@@ -59,7 +59,7 @@ class W5500WanMonitor
 
   // Configuration setters
   void set_reset_pin(GPIOPin *pin) { this->reset_pin_ = pin; }
-  void set_update_interval_ms(uint32_t ms) { this->update_interval_ms_ = ms; }
+  void set_update_interval(uint32_t ms) { this->update_interval_ms_ = ms; }
   void set_ping_timeout_ms(uint32_t ms) { this->ping_timeout_ms_ = ms; }
   void set_rolling_window(size_t window) { this->rolling_window_size_ = window; }
   void set_primary_target(uint8_t a, uint8_t b, uint8_t c, uint8_t d) {

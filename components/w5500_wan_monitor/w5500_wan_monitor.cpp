@@ -1,6 +1,7 @@
 #include "w5500_wan_monitor.h"
 
 #include <algorithm>
+#include <cinttypes>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -121,7 +122,7 @@ void W5500WanMonitor::dump_config() {
                 this->mac_[0], this->mac_[1], this->mac_[2],
                 this->mac_[3], this->mac_[4], this->mac_[5]);
   ESP_LOGCONFIG(TAG, "  IP Mode: %s", this->use_static_ip_ ? "Static" : "DHCP");
-  ESP_LOGCONFIG(TAG, "  Update Interval: %u ms", this->update_interval_ms_);
+  ESP_LOGCONFIG(TAG, "  Update Interval: %" PRIu32 " ms", this->update_interval_ms_);
   ESP_LOGCONFIG(TAG, "  Primary Ping Target: %s", ip_to_str_(this->primary_target_).c_str());
   ESP_LOGCONFIG(TAG, "  Secondary Ping Target: %s", ip_to_str_(this->secondary_target_).c_str());
   ESP_LOGCONFIG(TAG, "  DNS Query Host: %s", this->dns_query_host_.c_str());
@@ -808,7 +809,7 @@ void W5500WanMonitor::loop() {
     case State::DHCP_DISCOVER:
       this->dhcp_xid_++;
       if (this->send_dhcp_packet_(DHCP_MSG_DISCOVER)) {
-        ESP_LOGD(TAG, "Sent DHCPDISCOVER (xid=0x%08X)", this->dhcp_xid_);
+        ESP_LOGD(TAG, "Sent DHCPDISCOVER (xid=0x%08" PRIX32 ")", this->dhcp_xid_);
         this->state_ = State::DHCP_WAIT_OFFER;
         this->state_start_ms_ = now;
       } else if (now - this->state_start_ms_ >= 5000) {
@@ -855,7 +856,7 @@ void W5500WanMonitor::loop() {
 
         uint32_t renew_sec = std::max<uint32_t>(300, std::min<uint32_t>(86400, this->dhcp_lease_sec_ / 2));
         this->dhcp_renew_at_ms_ = now + (renew_sec * 1000UL);
-        ESP_LOGI(TAG, "DHCP ACK! IP=%s GW=%s DNS=%s (renew in %us)",
+        ESP_LOGI(TAG, "DHCP ACK! IP=%s GW=%s DNS=%s (renew in %" PRIu32 "s)",
                  ip_to_str_(this->cur_ip_).c_str(),
                  ip_to_str_(this->cur_gw_).c_str(),
                  ip_to_str_(this->cur_dns_).c_str(), renew_sec);
@@ -1103,13 +1104,13 @@ void W5500WanMonitor::update_sla_and_publish_() {
       this->last_outage_duration_s_ = dur_s;
       this->completed_downtime_s_ += dur_s;
       this->in_outage_ = false;
-      ESP_LOGI(TAG, "WAN RECOVERED after %u seconds", dur_s);
+      ESP_LOGI(TAG, "WAN RECOVERED after %" PRIu32 " seconds", dur_s);
     }
   } else if (this->ever_online_ && !this->in_outage_) {
     this->in_outage_ = true;
     this->outage_start_ms_ = now;
     this->outage_count_++;
-    ESP_LOGW(TAG, "WAN OUTAGE #%u detected!", this->outage_count_);
+    ESP_LOGW(TAG, "WAN OUTAGE #%" PRIu32 " detected!", this->outage_count_);
   }
 
   this->wan_online_ = online_now;
